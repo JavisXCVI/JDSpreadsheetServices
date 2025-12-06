@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - JDSS</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Highlight table rows/columns */
+.highlight-row { background-color: rgba(255, 235, 59, 0.3); }
+.highlight-col { background-color: rgba(255, 235, 59, 0.3); }
+
+/* Force chart container size */
+.chart-container {
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+</head>
+<body>
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <img src="images/JDSS Logo.png" alt="JDSS Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <main class="content">
+        <div class="hero" style="padding-top:50px;">
+            <h1>Turn Data Into Decisions</h1>
+            <p>
+                I provide Excel and data analysis services that transform messy numbers into actionable insights, helping your business run smarter and faster.
+            </p>
+
+            <div style="display:flex; justify-content:center; align-items:stretch; gap:40px; flex-wrap:wrap;">
+                <!-- Table Column -->
+                <div style="flex:1 1 300px; max-width:400px; display:flex; flex-direction:column;">
+                    <table id="dataTable" style="flex:1; height:100%;">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Month Total</th>
+                                <th>Year Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Jan</td><td>400</td><td>400</td></tr>
+                            <tr><td>Feb</td><td>600</td><td>1000</td></tr>
+                            <tr><td>Mar</td><td>800</td><td>1800</td></tr>
+                            <tr><td>Apr</td><td>500</td><td>2200</td></tr>
+                            <tr><td>May</td><td>700</td><td>2900</td></tr>
+                            <tr><td>Jun</td><td>900</td><td>3800</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Chart Column -->
+                <div class="chart-container">
+                    <canvas id="dynamicChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>&copy; 2025 JDSpreadsheetServices</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Extract table data
+const table = document.getElementById('dataTable');
+const labels = Array.from(table.querySelectorAll('tbody tr td:first-child')).map(td => td.textContent);
+const monthData = Array.from(table.querySelectorAll('tbody tr td:nth-child(2)')).map(td => parseInt(td.textContent));
+const yearData = Array.from(table.querySelectorAll('tbody tr td:nth-child(3)')).map(td => parseInt(td.textContent));
+
+// Chart setup
+const ctx = document.getElementById('dynamicChart').getContext('2d');
+let chartIndex = 0;
+
+// Analysis-friendly chart types
+const chartTypes = [
+    { type: 'bar', options: {} },                     // Vertical bar
+    { type: 'bar', options: { indexAxis: 'y' } },    // Horizontal bar
+    { type: 'line', options: {} },                   // Line
+    { type: 'line', options: { fill: true } },       // Area
+    { type: 'doughnut', options: {} },               // Doughnut
+    { type: 'polarArea', options: {} },              // Polar Area
+    { type: 'bar', options: { stacked: true } },     // Stacked bar
+    { type: 'line', options: { stepped: true } }     // Step line
+];
+
+// Hex colors
+const colors = {
+    primary: '#4cc1cd', // teal/blue
+    secondary: '#fff',  // white
+    primaryAlpha: '#4cc1cd99', // semi-transparent
+    secondaryAlpha: '#ffffff99'
+};
+
+let dynamicChart;
+
+function createChart() {
+    if(dynamicChart) dynamicChart.destroy();
+
+    const chartType = chartTypes[chartIndex];
+
+    // Prepare datasets
+    const datasets = (chartType.type==='doughnut' || chartType.type==='polarArea') ? [
+        {
+            label: 'Month Total',
+            data: monthData,
+            backgroundColor: [colors.primary, colors.secondary, colors.primary, colors.secondary, colors.primary, colors.secondary]
+        },
+        {
+            label: 'Year Total',
+            data: yearData,
+            backgroundColor: [colors.secondary, colors.primary, colors.secondary, colors.primary, colors.secondary, colors.primary]
+        }
+    ] : [
+        {
+            label: 'Month Total',
+            data: monthData,
+            backgroundColor: colors.primaryAlpha,
+            borderColor: colors.primary,
+            borderWidth: 2,
+            fill: chartType.options.fill || false
+        },
+        {
+            label: 'Year Total',
+            data: yearData,
+            backgroundColor: colors.secondaryAlpha,
+            borderColor: colors.secondary,
+            borderWidth: 2,
+            fill: chartType.options.fill || false
+        }
+    ];
+
+    dynamicChart = new Chart(ctx, {
+        type: chartType.type,
+        data: { labels, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: (chartType.type==='doughnut' || chartType.type==='polarArea') ? {} : { x:{ display:true }, y:{ display:true } },
+            animation: { duration: 1500, easing: 'easeInOutQuad' },
+            ...chartType.options
+        }
+    });
+}
+
+// Initial chart
+createChart();
+
+// Cycle through charts every 4 seconds
+setInterval(() => {
+    chartIndex = (chartIndex + 1) % chartTypes.length;
+    createChart();
+}, 4000);
+
+// Excel-like table highlighting
+let rowIndex = 0;
+let colIndex = 1; // start with Month Total
+function highlightTable() {
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach(r => r.classList.remove('highlight-row'));
+    rows[rowIndex].classList.add('highlight-row');
+
+    const cells = Array.from(rows[rowIndex].querySelectorAll('td'));
+    cells.forEach(c => c.classList.remove('highlight-col'));
+    cells[colIndex].classList.add('highlight-col');
+
+    colIndex++;
+    if(colIndex > 2){
+        colIndex = 1;
+        rowIndex = (rowIndex + 1) % rows.length;
+    }
+}
+setInterval(highlightTable, 700);
+</script>
+</body>
+</html>

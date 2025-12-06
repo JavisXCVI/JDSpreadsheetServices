@@ -1,0 +1,481 @@
+/* =========================
+   Global Styles
+========================= */
+html, body {
+    height: 100%; /* full viewport height */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column; /* vertical layout */
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background: linear-gradient(180deg, #0f1c24 0%, #13364a 100%);
+}
+
+/* Wrapper for main content to stretch above footer */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Remove default spacing from headings & lists */
+h1, h2, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   Header
+========================= */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+header img {
+    height: 60px;
+    margin-right: 15px;
+}
+
+/* =========================
+   Navigation Bar
+========================= */
+nav {
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    border-radius: 8px;
+    margin: 10px auto;
+    max-width: 1000px;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;       /* space between each link */
+    margin-left: 40px; /* space between logo and links */
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #FFF;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav li a {
+    position: relative;
+    display: inline-block;
+    padding: 12px 10px;
+    color: #4cc1cd;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Underline animation */
+nav li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #4cc1cd;
+    transition: width 0.3s ease;
+}
+
+nav li a:hover::after,
+nav li a.active::after {
+    width: 100%;
+}
+
+/* Neon glow */
+nav li a:hover,
+nav li a.active {
+    color: #fff;
+    text-shadow: 0 0 8px #4cc1cd, 0 0 12px #4cc1cd;
+}
+
+/* =========================
+   Contact Form (Rewritten)
+========================= */
+.container.contact-form {
+    max-width: 480px;          /* slightly smaller for compact look */
+    width: 90%;
+    margin: 40px auto;
+    padding: 35px 25px;        /* reduced padding */
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.container.contact-form h2 {
+    text-align: center;
+    color: #4cc1cd;
+    margin-bottom: 20px;       /* tighter spacing */
+    font-size: 1.7rem;         /* smaller title */
+    /* text-shadow: 0 0 6px #4cc1cd; */
+}
+
+.container.contact-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4cc1cd;
+    font-size: 0.95rem;
+}
+
+.container.contact-form input,
+.container.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;        /* smaller inputs */
+    margin-bottom: 15px;       /* tighter spacing */
+    border: 1.5px solid #4cc1cd;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.container.contact-form input:focus,
+.container.contact-form textarea:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 8px #4cc1cd;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.container.contact-form textarea {
+    min-height: 100px;          /* slightly smaller height */
+    resize: vertical;
+}
+
+/* Placeholder color */
+.container.contact-form input::placeholder,
+.container.contact-form textarea::placeholder {
+    color: #ccc;
+}
+
+/* Make all form placeholders match the form font */
+.container.contact-form input::placeholder,
+.container.contact-form textarea::placeholder {
+    font-family: 'Poppins', sans-serif; /* match body font */
+    font-size: 0.95rem;                 /* match input font-size */
+    color: #ccc;                        /* optional: keep light grey */
+    opacity: 1;                          /* ensure consistent opacity */
+}
+
+
+
+/*Button Styling*/
+
+
+.container.contact-form .button {
+    margin: 20px auto 0 auto; /* centers it horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button, .tick {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button {
+  width: 200px;
+  height: 80px;
+  background: #4cc1cd;
+  border-radius: 6px;
+  transition: all .3s cubic-bezier(0.67, 0.17, 0.40, 0.83);
+}
+
+.button svg {
+  transform: rotate(180deg);
+  transition: all .5s;
+}
+
+.button__circle {
+  width: 80px;
+  height: 80px;
+  background: mediumseagreen;
+  border-radius: 50%;
+  transform: rotate(-180deg);
+}
+
+.button__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button:hover {
+  cursor: pointer;
+}
+
+.tick {
+  color: white;
+  font-size: 2em;
+  transition: all .9s;
+}
+
+/* =========================
+   Table Styling
+========================= */
+
+/* Ensure chart fills its container height */
+#dynamicChart {
+    display: block;
+    height: 100% !important;
+}
+
+/* Table styling for side-by-side layout */
+#dataTable {
+    margin: 0 auto;
+    border-collapse: collapse;
+    color: #fff;
+    font-size: 16px; /* increased font size */
+    width: 100%; 
+    max-width: 400px;
+    table-layout: fixed;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center; /* center all text */
+}
+
+/* Header and cell styling */
+#dataTable th,
+#dataTable td {
+    padding: 8px 12px; /* slightly larger padding */
+    border: 1px solid #4cc1cd;
+    transition: background-color 0.3s, color 0.3s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center; /* center content */
+}
+
+/* Header row */
+#dataTable th {
+    font-weight: 700;
+    background-color: #4cc1cd;
+    color: #fff;
+    font-size: 18px; /* larger header text */
+}
+
+/* Alternating row colors */
+#dataTable tbody tr:nth-child(even) {
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* Highlighted row and column for Excel effect */
+.highlight-row {
+    background-color: rgba(76,193,205,0.2);
+}
+
+.highlight-col {
+    background-color: rgba(76,193,205,0.1);
+}
+
+/* Optional arrow indicator for certain cells */
+.arrow-cell::after {
+    content: " →";
+    color: #4cc1cd;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+
+
+/* =========================
+   Hero Section
+========================= */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    /* background: rgba(0,0,0,0.15); */
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #4cc1cd;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.hero .btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #4cc1cd;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero .btn:hover {
+    background-color: #fff;
+    color: #4cc1cd;
+}
+
+/* =========================
+   Content Containers
+========================= */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #4cc1cd;
+}
+
+p {
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* =========================
+   Grid System
+========================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+    justify-items: center;
+}
+
+.grid-item {
+    cursor: pointer;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.grid-item:hover {
+    transform: translateY(-15px);
+}
+
+/* Icon Fade Effect */
+.img-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.img-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease, transform 0.3s ease;
+}
+
+.img-container .colour {
+    opacity: 0;
+}
+
+.grid-item:hover .colour {
+    opacity: 1;
+}
+
+.grid-item:hover .grey {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.grid-item p {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #4cc1cd;
+}
+
+/* =========================
+   Forms
+========================= */
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #4cc1cd;
+    border-radius: 5px;
+    background-color: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #ccc;
+}
+
+button {
+    background-color: #4cc1cd;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #fff;
+    color: #4cc1cd;
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.7);
+    color: #fff;
+    margin-top: auto; /* ensures footer sticks to bottom */
+}
