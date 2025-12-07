@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDSS - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-white bg-gradient-to-b from-[#0f1c24] to-[#13364a]">
+
+  <!-- NAVIGATION -->
+  <nav class="backdrop-blur-md bg-black/40 shadow-lg rounded-lg mx-auto mt-3 w-full max-w-[1000px]">
+    <div class="flex items-center justify-between px-6 py-3">
+      <a href="index.html" class="flex items-center">
+        <img src="images/JDSS Logo.png" alt="JDSS Logo" class="h-12 w-auto" />
+      </a>
+      <ul class="flex gap-8 text-[#4cc1cd] font-semibold">
+        <li><a href="index.html" class="relative py-2 hover:text-white hover:shadow-[0_0_8px_#4cc1cd] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#4cc1cd] hover:after:w-full transition-all">Home</a></li>
+        <li><a href="about.html" class="relative py-2 hover:text-white hover:shadow-[0_0_8px_#4cc1cd] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#4cc1cd] hover:after:w-full transition-all">About</a></li>
+        <li><a href="contact.html" class="relative py-2 hover:text-white hover:shadow-[0_0_8px_#4cc1cd] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#4cc1cd] hover:after:w-full transition-all">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="max-w-[1000px] mx-auto mt-10 p-8 bg-black/30 rounded-xl text-center">
+
+    <h2 class="text-3xl font-bold text-[#4cc1cd]">My Mission</h2>
+    <p class="mt-4 leading-relaxed text-white">
+      Data isn’t just numbers to me—it’s a story waiting to be uncovered. I specialize in Excel and data analysis, transforming spreadsheets into powerful insights and automating processes to make work smarter, not harder. My goal is to help businesses unlock their full potential through data-driven decisions, turning complexity into clarity.
+    </p>
+
+    <h2 class="text-3xl font-bold text-[#4cc1cd] mt-16">Applications I Use</h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-10 mt-10">
+      <!-- Grid Item Template -->
+      <div class="flex flex-col items-center cursor-pointer transition-transform hover:-translate-y-3">
+        <div class="relative w-28 h-28">
+          <img src="images/Excel - Grey.png" class="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-100 hover:opacity-0" />
+          <img src="images/Excel - Colour.png" class="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-0 hover:opacity-100" />
+        </div>
+        <p class="mt-3 font-bold text-[#4cc1cd]">Excel</p>
+      </div>
+
+      <div class="flex flex-col items-center cursor-pointer transition-transform hover:-translate-y-3">
+        <div class="relative w-28 h-28">
+          <img src="images/Google Sheets - Grey.png" class="absolute inset-0 w-full h-full object-contain opacity-100 hover:opacity-0 transition" />
+          <img src="images/Google Sheets - Colour.png" class="absolute inset-0 w-full h-full object-contain opacity-0 hover:opacity-100 transition" />
+        </div>
+        <p class="mt-3 font-bold text-[#4cc1cd]">Google Sheets</p>
+      </div>
+
+      <div class="flex flex-col items-center cursor-pointer transition-transform hover:-translate-y-3">
+        <div class="relative w-28 h-28">
+          <img src="images/Google App Scripts - Grey.png" class="absolute inset-0 w-full h-full object-contain opacity-100 hover:opacity-0 transition" />
+          <img src="images/Google App Scripts - Colour.png" class="absolute inset-0 w-full h-full object-contain opacity-0 hover:opacity-100 transition" />
+        </div>
+        <p class="mt-3 font-bold text-[#4cc1cd]">Google App Scripts</p>
+      </div>
+
+      <div class="flex flex-col items-center cursor-pointer transition-transform hover:-translate-y-3">
+        <div class="relative w-28 h-28">
+          <img src="images/Visual Studio - Grey.png" class="absolute inset-0 w-full h-full object-contain opacity-100 hover:opacity-0 transition" />
+          <img src="images/Visual Studio - Colour.png" class="absolute inset-0 w-full h-full object-contain opacity-0 hover:opacity-100 transition" />
+        </div>
+        <p class="mt-3 font-bold text-[#4cc1cd]">Visual Studio</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 mt-auto bg-black/70">© 2025 JDSpreadsheetServices</footer>
+
+</body>
+</html>

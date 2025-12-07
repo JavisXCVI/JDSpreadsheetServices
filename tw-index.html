@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JDSS - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .highlight-row { background-color: rgba(219, 219, 219, 0.3); }
+    .highlight-col { background-color: rgba(219, 219, 219, 0.3); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-[#0f1c24] to-[#13364a] text-white">
+
+  <!-- NAVIGATION -->
+  <nav class="backdrop-blur-md bg-black/40 shadow-lg rounded-lg mx-auto mt-3 w-full max-w-[1000px]">
+    <div class="flex items-center justify-between px-6 py-3">
+      <a href="index.html" class="flex items-center">
+        <img src="images/JDSS Logo.png" alt="JDSS Logo" class="h-12 w-auto" />
+      </a>
+      <ul class="flex gap-8 text-[#4cc1cd] font-semibold">
+        <li><a href="index.html" class="text-white relative py-2 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-[#4cc1cd]">Home</a></li>
+        <li><a href="about.html" class="hover:text-white hover:after:w-full relative py-2 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#4cc1cd] transition-all">About</a></li>
+        <li><a href="contact.html" class="hover:text-white hover:after:w-full relative py-2 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#4cc1cd] transition-all">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1000px] mx-auto p-6 mt-10">
+    <section class="text-center">
+      <h1 class="text-4xl font-bold text-[#4cc1cd]">Turn Data Into Decisions</h1>
+      <p class="mt-4 text-lg leading-relaxed text-white">
+        I provide Excel and data analysis services that transform messy numbers into actionable insights,
+        helping your business run smarter and faster.
+      </p>
+    </section>
+
+    <!-- CONTENT AREA -->
+    <div class="mt-12 flex flex-wrap justify-center gap-10">
+
+      <!-- TABLE COLUMN -->
+      <div class="flex-1 min-w-[300px] max-w-[400px]">
+        <table id="dataTable" class="w-full text-left border-collapse">
+          <thead class="bg-black/40 text-[#4cc1cd]">
+            <tr>
+              <th class="p-3">Month</th>
+              <th class="p-3">Month Total</th>
+              <th class="p-3">Year Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-3">Jan</td><td class="p-3">400</td><td class="p-3">400</td></tr>
+            <tr><td class="p-3">Feb</td><td class="p-3">600</td><td class="p-3">1000</td></tr>
+            <tr><td class="p-3">Mar</td><td class="p-3">800</td><td class="p-3">1800</td></tr>
+            <tr><td class="p-3">Apr</td><td class="p-3">500</td><td class="p-3">2200</td></tr>
+            <tr><td class="p-3">May</td><td class="p-3">700</td><td class="p-3">2900</td></tr>
+            <tr><td class="p-3">Jun</td><td class="p-3">900</td><td class="p-3">3800</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CHART COLUMN -->
+      <div class="flex justify-center items-center w-[400px] h-[400px]">
+        <canvas id="dynamicChart"></canvas>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 mt-auto bg-black/70">© 2025 JDSpreadsheetServices</footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const table = document.getElementById('dataTable');
+    const labels = [...table.querySelectorAll('tbody tr td:first-child')].map(td => td.textContent);
+    const monthData = [...table.querySelectorAll('tbody tr td:nth-child(2)')].map(td => parseInt(td.textContent));
+    const yearData = [...table.querySelectorAll('tbody tr td:nth-child(3)')].map(td => parseInt(td.textContent));
+
+    const ctx = document.getElementById('dynamicChart').getContext('2d');
+    let chartIndex = 0;
+
+    const chartTypes = [
+      { type: 'bar', options: {} },
+      { type: 'bar', options: { indexAxis: 'y' } },
+      { type: 'line', options: {} },
+      { type: 'line', options: { fill: true } },
+      { type: 'doughnut', options: {} },
+      { type: 'polarArea', options: {} },
+      { type: 'bar', options: { stacked: true } },
+      { type: 'line', options: { stepped: true } }
+    ];
+
+    const colors = {
+      primary: '#4cc1cd',
+      secondary: '#ffffff',
+      primaryAlpha: '#4cc1cd99',
+      secondaryAlpha: '#ffffff99'
+    };
+
+    let dynamicChart;
+
+    function createChart() {
+      if (dynamicChart) dynamicChart.destroy();
+
+      const chartType = chartTypes[chartIndex];
+
+      const datasets = (chartType.type === 'doughnut' || chartType.type === 'polarArea') ? [
+        {
+          label: 'Month Total',
+          data: monthData,
+          backgroundColor: [colors.primary, colors.secondary, colors.primary, colors.secondary, colors.primary, colors.secondary]
+        },
+        {
+          label: 'Year Total',
+          data: yearData,
+          backgroundColor: [colors.secondary, colors.primary, colors.secondary, colors.primary, colors.secondary, colors.primary]
+        }
+      ] : [
+        {
+          label: 'Month Total',
+          data: monthData,
+          backgroundColor: colors.primaryAlpha,
+          borderColor: colors.primary,
+          borderWidth: 2,
+          fill: chartType.options.fill || false
+        },
+        {
+          label: 'Year Total',
+          data: yearData,
+          backgroundColor: colors.secondaryAlpha,
+          borderColor: colors.secondary,
+          borderWidth: 2,
+          fill: chartType.options.fill || false
+        }
+      ];
+
+      dynamicChart = new Chart(ctx, {
+        type: chartType.type,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: (chartType.type === 'doughnut' || chartType.type === 'polarArea') ? {} : { x: { display: true }, y: { display: true } },
+          animation: { duration: 1500, easing: 'easeInOutQuad' },
+          ...chartType.options
+        }
+      });
+    }
+
+    createChart();
+    setInterval(() => { chartIndex = (chartIndex + 1) % chartTypes.length; createChart(); }, 4000);
+
+    let rowIndex = 0;
+    let colIndex = 1;
+
+    function highlightTable() {
+      const rows = table.querySelectorAll('tbody tr');
+      rows.forEach(r => r.classList.remove('highlight-row'));
+      rows[rowIndex].classList.add('highlight-row');
+
+      const cells = [...rows[rowIndex].querySelectorAll('td')];
+      cells.forEach(c => c.classList.remove('highlight-col'));
+      cells[colIndex].classList.add('highlight-col');
+
+      colIndex++;
+      if (colIndex > 2) {
+        colIndex = 1;
+        rowIndex = (rowIndex + 1) % rows.length;
+      }
+    }
+
+    setInterval(highlightTable, 700);
+  </script>
+
+</body>
+</html>
